@@ -24,11 +24,11 @@ router.post(
     body('description').trim().notEmpty(),
     body('category').isIn(['cooking', 'crafts', 'art', 'expression', 'kids', 'business', 'other']),
     body('price').isNumeric().isInt({ min: 0 }),
-    body('capacity').optional().isNumeric().isInt({ min: 1 }),
-    body('location').trim().notEmpty(),
-    body('address').trim().notEmpty(),
-    body('startDatetime').optional().isISO8601(),
-    body('endDatetime').optional().isISO8601(),
+    body('capacity').optional({ nullable: true }).isNumeric().isInt({ min: 1 }),
+    body('location').optional({ nullable: true }).trim(),
+    body('address').optional({ nullable: true }).trim(),
+    body('startDatetime').optional({ nullable: true }).isISO8601(),
+    body('endDatetime').optional({ nullable: true }).isISO8601(),
   ],
   createWorkshop
 );
