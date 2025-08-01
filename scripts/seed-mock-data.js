@@ -268,12 +268,22 @@ async function seedMockData() {
       const organizer = organizers[i % organizers.length];
       const organization = createdOrgs[i % createdOrgs.length];
       
+      // デフォルトの日時を設定（最初のスケジュールの日時を使用）
+      const defaultStartDate = new Date();
+      defaultStartDate.setDate(defaultStartDate.getDate() + 7);
+      defaultStartDate.setHours(10, 0, 0, 0);
+      
+      const defaultEndDate = new Date(defaultStartDate);
+      defaultEndDate.setMinutes(defaultEndDate.getMinutes() + workshopData.duration);
+
       const workshop = await Workshop.create({
         ...workshopData,
         id: uuidv4(),
         organizerId: organizer.id,
         organizationId: Math.random() > 0.5 ? organization.id : null,
-        status: 'published'
+        status: 'published',
+        startDatetime: defaultStartDate,
+        endDatetime: defaultEndDate
       });
 
       // スケジュールを作成（今後1ヶ月の間にランダムに3つ）
