@@ -1,5 +1,6 @@
 const { Booking, Workshop, User } = require('../models');
 const { sequelize } = require('../config/database');
+const { createNotification, notificationTemplates } = require('./notificationController');
 
 const createBooking = async (req, res) => {
   const t = await sequelize.transaction();
@@ -43,6 +44,17 @@ const createBooking = async (req, res) => {
     await workshop.save({ transaction: t });
 
     await t.commit();
+
+    // Send notification
+    try {
+      const { title, message } = notificationTemplates.bookingConfirmed(workshop.title);
+      await createNotification(req.user.id, 'booking_confirmed', title, message, {
+        workshopId: workshop.id,
+        bookingId: booking.id
+      });
+    } catch (notificationError) {
+      console.error('Failed to send notification:', notificationError);
+    }
 
     const bookingWithDetails = await Booking.findByPk(booking.id, {
       include: [{ 

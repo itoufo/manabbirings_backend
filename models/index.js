@@ -8,6 +8,7 @@ const WorkshopSchedule = require('./WorkshopSchedule');
 const SystemSetting = require('./SystemSetting');
 const Organization = require('./Organization');
 const OrganizationMember = require('./OrganizationMember');
+const Notification = require('./Notification');
 
 // Associations
 User.hasMany(Workshop, { as: 'workshops', foreignKey: 'organizerId' });
@@ -70,6 +71,10 @@ Organization.belongsToMany(User, {
   otherKey: 'userId',
 });
 
+// Notification associations
+User.hasMany(Notification, { as: 'notifications', foreignKey: 'userId' });
+Notification.belongsTo(User, { as: 'user', foreignKey: 'userId' });
+
 module.exports = {
   User,
   Workshop,
@@ -81,4 +86,5 @@ module.exports = {
   SystemSetting,
   Organization,
   OrganizationMember,
+  Notification,
 };
