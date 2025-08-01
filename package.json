@@ -1,0 +1,45 @@
+{
+  "name": "manabilink-backend",
+  "version": "1.0.0",
+  "description": "Manabilink API Server",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "DB_SYNC=true nodemon index.js",
+    "test": "jest",
+    "db:create": "node scripts/create-database.js",
+    "db:migrate": "node scripts/migrate.js",
+    "db:seed": "node scripts/seed.js",
+    "db:reset": "node scripts/reset.js",
+    "db:setup": "npm run db:create && npm run db:migrate && npm run db:seed",
+    "admin:create": "node scripts/create-admin.js",
+    "heroku-postbuild": "echo 'Skipping automatic migration for initial deployment'"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": "20.x",
+    "npm": "10.x"
+  },
+  "dependencies": {
+    "@paypayopa/paypayopa-sdk-node": "^2.1.0",
+    "bcryptjs": "^2.4.3",
+    "cloudinary": "^1.41.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-validator": "^7.0.1",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.2",
+    "multer-storage-cloudinary": "^4.0.0",
+    "mysql2": "^3.6.0",
+    "sequelize": "^6.33.0",
+    "stripe": "^18.3.0",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "nodemon": "^3.0.1"
+  }
+}

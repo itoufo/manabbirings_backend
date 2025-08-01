@@ -1,0 +1,18 @@
+Heroku App Name: manabilink-api-20250721
+Heroku App URL: https://manabilink-api-20250721-b2aacd3f46f3.herokuapp.com
+Deploy Date: 2025-07-21
+Admin Username: admin
+Admin Password: c7edf298dd701831
+
+API Endpoints:
+- Health Check: https://manabilink-api-20250721-b2aacd3f46f3.herokuapp.com/api/health
+- Root: https://manabilink-api-20250721-b2aacd3f46f3.herokuapp.com/
+- Workshops: https://manabilink-api-20250721-b2aacd3f46f3.herokuapp.com/api/workshops
+- Admin Login: https://manabilink-api-20250721-b2aacd3f46f3.herokuapp.com/api/admin/login
+
+Database: JawsDB MySQL (Kitefin - Free tier)
+
+Important Notes:
+- Update FRONTEND_URL when frontend is deployed
+- Monitor logs with: heroku logs --tail --app manabilink-api-20250721
+- View app info with: heroku info --app manabilink-api-20250721

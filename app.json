@@ -1,0 +1,24 @@
+{
+  "name": "ManabiLink API",
+  "description": "Workshop platform API server",
+  "repository": "https://github.com/yourusername/manabilink-backend",
+  "keywords": ["node", "express", "mysql", "sequelize"],
+  "addons": [
+    {
+      "plan": "cleardb:ignite"
+    }
+  ],
+  "env": {
+    "JWT_SECRET": {
+      "description": "Secret key for JWT token generation",
+      "generator": "secret"
+    },
+    "FRONTEND_URL": {
+      "description": "Frontend application URL for CORS",
+      "value": "http://localhost:3000"
+    }
+  },
+  "scripts": {
+    "postdeploy": "npm run db:migrate"
+  }
+}
