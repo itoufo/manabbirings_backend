@@ -31,6 +31,14 @@ async function quickSeed() {
       isActive: true
     });
 
+    // 日時を設定
+    const startDate = new Date();
+    startDate.setDate(startDate.getDate() + 7);
+    startDate.setHours(14, 0, 0, 0);
+    
+    const endDate = new Date(startDate);
+    endDate.setHours(16, 0, 0, 0);
+
     // サンプルワークショップを作成
     const workshop = await Workshop.create({
       id: uuidv4(),
@@ -45,7 +53,9 @@ async function quickSeed() {
       address: 'テスト会場',
       organizerId: organizer.id,
       status: 'published',
-      imageUrl: 'https://via.placeholder.com/600x400?text=Sample+Workshop'
+      imageUrl: 'https://via.placeholder.com/600x400?text=Sample+Workshop',
+      startDatetime: startDate,
+      endDatetime: endDate
     });
 
     // スケジュールを追加
