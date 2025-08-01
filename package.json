@@ -13,6 +13,9 @@
     "db:reset": "node scripts/reset.js",
     "db:setup": "npm run db:create && npm run db:migrate && npm run db:seed",
     "admin:create": "node scripts/create-admin.js",
+    "seed:mock": "node scripts/seed-mock-data.js",
+    "seed:quick": "node scripts/quick-seed.js",
+    "seed:heroku": "node scripts/seed-heroku.js",
     "heroku-postbuild": "echo 'Skipping automatic migration for initial deployment'"
   },
   "keywords": [],
